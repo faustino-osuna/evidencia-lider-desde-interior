@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luis Osuna | Portafolio de Liderazgo desde el Interior</title>
 
-  <!-- Carga de Tailwind CSS -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Configuración personalizada de colores y fuentes en Tailwind -->
+  <!-- Configuración personalizada de diseño (WCAG AA+ & Editorial) -->
   <script>
     tailwind.config = {
       theme: {
@@ -20,41 +20,61 @@
               dark: '#020617'
             },
             brandTeal: {
-              DEFAULT: '#0d9488',
+              DEFAULT: '#0f766e',
               light: '#14b8a6',
               soft: '#f0fdfa'
             },
             brandAmber: {
-              DEFAULT: '#d97706',
+              DEFAULT: '#b45309',
               light: '#f59e0b',
               soft: '#fffbeb'
             },
             pearl: '#f8fafc'
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif']
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif']
           }
         }
       }
     };
   </script>
 
-  <!-- Google Fonts: Plus Jakarta Sans y Playfair Display -->
+  <!-- Google Fonts: Fraunces (Editorial Display) + Plus Jakarta Sans (UI & Lectura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Íconos vectoriales Lucide -->
+  <!-- Íconos Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Mejoras sutiles de enfoque accesible y transiciones */
+    :focus-visible {
+      outline: 2px solid #0f766e;
+      outline-offset: 2px;
+    }
+    .nav-link.active {
+      color: #0f766e;
+      background-color: #f0fdfa;
+    }
+    .progress-bar {
+      transition: width 120ms ease-out;
+    }
+  </style>
 </head>
 
 <body class="bg-pearl text-slate-800 font-sans antialiased selection:bg-brandTeal selection:text-white">
 
-  <!-- Notificación flotante (Toast) para acciones sin usar alert() -->
-  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-sm">
+  <!-- Barra superior de progreso de lectura -->
+  <div class="fixed top-0 inset-x-0 h-1 z-50 bg-slate-200/60" aria-hidden="true">
+    <div id="reading-progress" class="progress-bar h-full w-0 bg-gradient-to-r from-brandTeal via-brandTeal-light to-brandAmber-light"></div>
+  </div>
+
+  <!-- Notificación Toast accesible -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-sm">
     <div class="bg-navy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3">
-      <span class="w-8 h-8 rounded-xl bg-brandTeal/20 text-brandTeal-light flex items-center justify-center shrink-0">
+      <span class="w-8 h-8 rounded-xl bg-brandTeal/25 text-brandTeal-light flex items-center justify-center shrink-0">
         <i data-lucide="check-circle-2" class="w-5 h-5"></i>
       </span>
       <p id="toast-message" class="text-sm font-medium leading-snug">Acción completada con éxito.</p>
@@ -62,44 +82,45 @@
   </div>
 
   <!-- ==================== BARRA DE NAVEGACIÓN FIJA ==================== -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+  <header class="fixed top-1 inset-x-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <nav aria-label="Navegación principal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <!-- Marca Personal -->
-      <a href="#inicio" class="flex items-center gap-3 group">
+      <a href="#inicio" class="flex items-center gap-3 group rounded-xl">
         <div class="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-brandTeal transition-colors">
           LO
         </div>
         <div>
-          <span class="block font-bold text-navy tracking-tight leading-none">Luis Osuna</span>
-          <span class="block text-xs text-slate-500 font-medium mt-0.5">El Líder desde el Interior</span>
+          <span class="block font-bold text-navy tracking-tight leading-none text-base">Luis Osuna</span>
+          <span class="block text-xs text-slate-600 font-medium mt-1">El Líder desde el Interior</span>
         </div>
       </a>
 
-      <!-- Enlaces de escritorio -->
-      <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <a href="#inicio" class="hover:text-brandTeal transition-colors">Inicio</a>
-        <a href="#test-via" class="hover:text-brandTeal transition-colors">Test VIA (24)</a>
-        <a href="#liderazgo" class="hover:text-brandTeal transition-colors">Visión y Liderazgo</a>
-        <a href="#proposito" class="hover:text-brandTeal transition-colors">Propósito de Vida</a>
-        <a href="#galeria" class="hover:text-brandTeal transition-colors">Galería de Valores</a>
+      <!-- Enlaces de escritorio con Scrollspy -->
+      <div class="hidden lg:flex items-center gap-2 text-sm font-semibold text-slate-600">
+        <a href="#inicio" data-section="inicio" class="nav-link active px-3.5 py-2 rounded-xl hover:text-brandTeal transition-colors">Inicio</a>
+        <a href="#test-via" data-section="test-via" class="nav-link px-3.5 py-2 rounded-xl hover:text-brandTeal transition-colors">Test VIA (24)</a>
+        <a href="#liderazgo" data-section="liderazgo" class="nav-link px-3.5 py-2 rounded-xl hover:text-brandTeal transition-colors">Visión y Liderazgo</a>
+        <a href="#proposito" data-section="proposito" class="nav-link px-3.5 py-2 rounded-xl hover:text-brandTeal transition-colors">Propósito de Vida</a>
+        <a href="#galeria" data-section="galeria" class="nav-link px-3.5 py-2 rounded-xl hover:text-brandTeal transition-colors">Galería de Valores</a>
       </div>
 
-        <!-- Botón menú móvil -->
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          aria-label="Abrir menú"
-          class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
-        >
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
-      </div>
+      <!-- Botón menú móvil -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+      >
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
     </nav>
 
     <!-- Menú desplegable móvil -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
       <a href="#inicio" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brandTeal-soft hover:text-brandTeal">Inicio y Presentación</a>
-      <a href="#test-via" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brandTeal-soft hover:text-brandTeal">Resultados Test VIA</a>
+      <a href="#test-via" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brandTeal-soft hover:text-brandTeal">Resultados Test VIA (24)</a>
       <a href="#liderazgo" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brandTeal-soft hover:text-brandTeal">Visión y Estilo de Liderazgo</a>
       <a href="#proposito" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brandTeal-soft hover:text-brandTeal">Misión y Propósito de Vida</a>
       <a href="#galeria" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brandTeal-soft hover:text-brandTeal">Galería Visual de Valores</a>
@@ -109,102 +130,117 @@
   <main class="pt-20">
 
     <!-- ==================== 1. PORTADA / HERO (#inicio) ==================== -->
-    <section id="inicio" class="relative overflow-hidden bg-navy text-white py-16 sm:py-24 lg:py-28">
-      <!-- Elementos decorativos sutiles -->
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brandTeal/20 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brandAmber/20 blur-3xl pointer-events-none"></div>
+    <section id="inicio" class="scroll-mt-24 relative overflow-hidden bg-navy text-white py-16 sm:py-24 lg:py-28">
+      <!-- Luces ambientales sutiles -->
+      <div class="absolute -top-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-brandTeal/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -bottom-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-brandAmber-light/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
-          <!-- Columna de contenido personal (7 columnas en desktop) -->
+          <!-- Columna de contenido personal -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-brandAmber-light text-xs sm:text-sm font-semibold tracking-wide">
-              <i data-lucide="compass" class="w-4 h-4"></i>
-              <span>Portafolio de Liderazgo Personal • Materia: El Líder desde el Interior</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-200 text-xs sm:text-sm font-semibold tracking-wide">
+              <i data-lucide="compass" class="w-4 h-4 text-brandAmber-light"></i>
+              <span>Portafolio de Liderazgo Personal • El Líder desde el Interior</span>
             </div>
 
-            <div class="space-y-3">
-              <p class="text-brandTeal-light font-semibold tracking-wider uppercase text-xs sm:text-sm">Presentación Personal</p>
-              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+            <div class="space-y-2">
+              <p class="text-teal-300 font-semibold tracking-wider uppercase text-xs sm:text-sm">Presentación Personal</p>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
                 Luis Osuna
               </h1>
             </div>
 
             <!-- Frase inspiradora principal -->
-            <blockquote class="border-l-4 border-brandAmber pl-5 py-1">
+            <blockquote class="border-l-4 border-brandAmber-light pl-5 py-1">
               <p class="font-serif italic text-xl sm:text-2xl text-slate-100 leading-relaxed">
                 “Supera tus límites: liderar desde adentro es honrar la palabra, servir con humildad y construir la meta en el día a día.”
               </p>
             </blockquote>
 
-            <!-- Breve presentación en primera persona -->
+            <!-- Presentación personal -->
             <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-              Soy estudiante y un líder en formación guiado por la <strong class="text-white font-semibold">curiosidad</strong>, la <strong class="text-white font-semibold">equidad</strong>, el <strong class="text-white font-semibold">sentido del humor</strong> y el aprendizaje continuo. Creo firmemente en un liderazgo horizontal donde nadie es más ni menos que nadie, y hoy asumo el compromiso consciente de transformar mi disciplina diaria para generar un impacto positivo, claro y genuino en quienes me rodean.
+              Soy estudiante y líder en formación guiado por la <strong class="text-white font-semibold">curiosidad</strong>, la <strong class="text-white font-semibold">equidad</strong>, el <strong class="text-white font-semibold">sentido del humor</strong> y el aprendizaje continuo. Creo en un liderazgo horizontal donde nadie es más ni menos que nadie, y hoy asumo el compromiso consciente de fortalecer mi disciplina diaria para generar un impacto positivo, claro y genuino en quienes me rodean.
             </p>
 
-            <!-- Insignias rápidas Top 5 Fortalezas -->
-            <div class="pt-2">
+            <!-- Insignias rápidas Top 5 -->
+            <div class="pt-1">
               <p class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-3">Mis 5 Fortalezas Insignia (VIA)</p>
               <div class="flex flex-wrap gap-2.5">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brandTeal/20 border border-brandTeal/40 text-teal-200 text-xs sm:text-sm font-semibold">
-                  <i data-lucide="smile" class="w-4 h-4 text-brandTeal-light"></i> #1 Sentido del Humor
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brandTeal/30 border border-teal-400/40 text-teal-100 text-xs sm:text-sm font-semibold">
+                  <i data-lucide="smile" class="w-4 h-4 text-teal-300"></i> #1 Sentido del Humor
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-100 text-xs sm:text-sm font-semibold">
-                  <i data-lucide="scale" class="w-4 h-4 text-brandAmber-light"></i> #2 Equidad
+                  <i data-lucide="scale" class="w-4 h-4 text-amber-300"></i> #2 Equidad
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-100 text-xs sm:text-sm font-semibold">
-                  <i data-lucide="search" class="w-4 h-4 text-brandTeal-light"></i> #3 Curiosidad
+                  <i data-lucide="search" class="w-4 h-4 text-teal-300"></i> #3 Curiosidad
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-100 text-xs sm:text-sm font-semibold">
-                  <i data-lucide="shield-check" class="w-4 h-4 text-brandAmber-light"></i> #4 Humildad
+                  <i data-lucide="feather" class="w-4 h-4 text-amber-300"></i> #4 Humildad
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-100 text-xs sm:text-sm font-semibold">
-                  <i data-lucide="heart-handshake" class="w-4 h-4 text-brandTeal-light"></i> #5 Bondad
+                  <i data-lucide="heart-handshake" class="w-4 h-4 text-teal-300"></i> #5 Bondad
                 </span>
               </div>
             </div>
 
-            <!-- Botones de navegación rápida -->
+            <!-- Botones de acción -->
             <div class="pt-4 flex flex-wrap gap-4">
               <a href="#proposito" class="inline-flex items-center gap-2 bg-brandTeal hover:bg-teal-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all">
                 <span>Conocer mi Propósito</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
-              <a href="#test-via" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/15 transition-all">
-                <i data-lucide="bar-chart-3" class="w-4 h-4 text-brandAmber-light"></i>
+              <a href="#test-via" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/20 transition-all">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-300"></i>
                 <span>Explorar Perfil VIA</span>
               </a>
             </div>
           </div>
 
-          <!-- Columna de Tarjeta de Foto Personal Interactiva (5 columnas en desktop) -->
+          <!-- Tarjeta de Perfil (Foto fija con respaldo automático LO) -->
           <div class="lg:col-span-5 flex justify-center">
-            <div class="w-full max-w-sm bg-slate-800/70 backdrop-blur-md border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl text-center relative">
-              <!-- Decoración esquina -->
-              <div class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-brandAmber/20 border border-brandAmber/40 text-brandAmber-light text-[11px] font-bold">
+            <div class="w-full max-w-sm bg-slate-800/80 backdrop-blur-md border border-slate-700/90 rounded-3xl p-7 sm:p-8 shadow-2xl text-center relative">
+              <div class="absolute top-5 right-5 px-3 py-1 rounded-full bg-brandAmber-light/20 border border-brandAmber-light/40 text-amber-200 text-xs font-bold">
                 2026
               </div>
 
-              <!-- Marco circular con borde dorado/teal -->
-              <div class="relative mx-auto w-48 h-48 sm:w-56 sm:h-56 rounded-full p-1.5 bg-gradient-to-tr from-brandAmber via-brandTeal to-teal-300 shadow-xl">
+              <!-- Marco circular fijo (144-160px optimizado para nitidez) -->
+              <div class="relative mx-auto w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-tr from-brandAmber-light via-brandTeal-light to-teal-300 shadow-xl">
                 <div class="w-full h-full rounded-full overflow-hidden bg-navy flex items-center justify-center relative">
-                  <!-- Imagen cargada por el usuario (oculta inicialmente) -->
                   <img
                     id="profile-preview"
                     src="https://media.licdn.com/dms/image/v2/D5603AQF7tJ2Bvq-V4Q/profile-displayphoto-scale_200_200/B56ZwxqFfwHIAY-/0/1770359642956?e=1797465600&v=beta&t=VKuiFq8uqVVN4YJ5EuHu9_XvJcB7XaAyAZUP9CH_Ibo"
                     alt="Fotografía personal de Luis Osuna"
                     class="w-full h-full object-cover"
+                    onerror="this.classList.add('hidden'); document.getElementById('profile-fallback').classList.remove('hidden');"
                   />
+                  <div id="profile-fallback" class="hidden w-full h-full bg-gradient-to-br from-navy-light to-brandTeal flex items-center justify-center">
+                    <span class="font-serif font-bold text-4xl text-white tracking-wider">LO</span>
+                  </div>
                 </div>
               </div>
 
-              <h2 class="mt-5 text-xl font-bold text-white">Luis Osuna</h2>
-              <p class="text-sm text-brandTeal-light font-medium mt-0.5">Líder Facilitador • Perfil Humanista</p>
+              <h2 class="mt-5 font-serif text-2xl font-bold text-white">Luis Osuna</h2>
+              <p class="text-sm text-teal-300 font-semibold mt-1">Líder Facilitador • Perfil Humanista</p>
 
-              <p class="mt-3 text-xs text-slate-300 leading-relaxed">
-                “Tú no eres más, pero tampoco eres menos. La palabra lo es todo.”
-              </p>
+              <div class="mt-4 pt-4 border-t border-slate-700/80">
+                <p class="text-sm text-slate-300 leading-relaxed italic font-serif">
+                  “Tú no eres más, pero tampoco eres menos. La palabra lo es todo.”
+                </p>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-3 text-left">
+                <div class="bg-navy/70 rounded-2xl p-3 border border-slate-700/70">
+                  <span class="block text-xs text-slate-400 font-medium">Fortaleza #1</span>
+                  <span class="block text-sm font-bold text-white mt-0.5">Humor</span>
+                </div>
+                <div class="bg-navy/70 rounded-2xl p-3 border border-slate-700/70">
+                  <span class="block text-xs text-slate-400 font-medium">Estilo</span>
+                  <span class="block text-sm font-bold text-white mt-0.5">Líder-Coach</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -213,185 +249,205 @@
     </section>
 
     <!-- ==================== 2. RESULTADOS Y ANÁLISIS DEL TEST VIA (#test-via) ==================== -->
-    <section id="test-via" class="py-20 sm:py-24 bg-pearl">
+    <section id="test-via" class="scroll-mt-24 py-20 sm:py-24 bg-pearl">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 
-        <!-- Encabezado de sección -->
+        <!-- Encabezado -->
         <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brandTeal/10 text-brandTeal text-xs font-bold uppercase tracking-wider mb-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-brandTeal/10 text-brandTeal text-xs font-bold uppercase tracking-wider mb-3">
             <i data-lucide="award" class="w-4 h-4"></i>
             <span>VIA Character Strengths Profile • 17/08/2026 — Luis Osuna</span>
           </div>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy tracking-tight">
             Resultados y Análisis de mis Fortalezas de Carácter
           </h2>
           <p class="mt-3 text-slate-600 text-base sm:text-lg leading-relaxed">
-            El diagnóstico del <em>VIA Institute on Character</em> evalúa las 24 fortalezas humanas agrupadas en seis virtudes universales. Este mapa revela tanto las herramientas naturales desde las que ejerzo mi liderazgo como las áreas que hoy entreno con intención.
+            El diagnóstico del <em>VIA Institute on Character</em> evalúa las 24 fortalezas humanas agrupadas en seis virtudes universales. Este análisis integra mis fortalezas insignia, el equilibrio entre virtudes y las áreas que entreno con intención.
           </p>
         </div>
 
-        <!-- SUBSECCIÓN A: Top 5 Fortalezas Insignia -->
+        <!-- SUBSECCIÓN A: Top 5 Fortalezas Insignia en Retícula Bento (2 + 3) -->
         <div class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
-            <div>
-              <h3 class="text-xl sm:text-2xl font-bold text-navy flex items-center gap-2">
-                <span class="w-2.5 h-6 rounded-full bg-brandAmber inline-block"></span>
-                Top 5 Fortalezas Insignia (Signature Strengths)
-              </h3>
-              <p class="text-sm text-slate-500 mt-1">Los rasgos esenciales que surgen con mayor autenticidad, energía y naturalidad en mi trato diario.</p>
-            </div>
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-navy flex items-center gap-2.5">
+              <span class="w-2.5 h-6 rounded-full bg-brandAmber inline-block"></span>
+              Top 5 Fortalezas Insignia (Signature Strengths)
+            </h3>
+            <p class="text-sm text-slate-600 mt-1">Los rasgos esenciales que surgen con mayor autenticidad, energía y naturalidad en mi trato diario.</p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+          <!-- Fila 1 Bento: 2 tarjetas protagonistas (#1 y #2) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- #1 Sentido del Humor -->
-            <article class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all flex flex-col justify-between">
+            <article class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-md border border-slate-200 transition-all flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
-                    <i data-lucide="smile" class="w-6 h-6"></i>
-                  </span>
-                  <span class="text-2xl font-extrabold text-brandAmber">#1</span>
+                <div class="flex items-center justify-between mb-5">
+                  <div class="flex items-center gap-3">
+                    <span class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center border border-purple-100">
+                      <i data-lucide="smile" class="w-6 h-6"></i>
+                    </span>
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-900">
+                      Trascendencia
+                    </span>
+                  </div>
+                  <span class="font-serif text-3xl font-extrabold text-brandAmber">#1</span>
                 </div>
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-purple-100 text-purple-800 mb-2">
-                  Trascendencia
-                </span>
-                <h4 class="text-lg font-bold text-navy mb-2">Sentido del Humor</h4>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Conectar de manera cercana y auténtica con las personas, aliviar la tensión en momentos difíciles y generar ambientes de confianza mediante una sonrisa.
+                <h4 class="font-serif text-2xl font-bold text-navy mb-2.5">Sentido del Humor</h4>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Capacidad para conectar de manera cercana y auténtica con los demás, aliviar tensiones en situaciones difíciles y construir entornos de confianza genuina a través de la alegría y la sonrisa.
                 </p>
               </div>
             </article>
 
             <!-- #2 Equidad -->
-            <article class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all flex flex-col justify-between">
+            <article class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-md border border-slate-200 transition-all flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="w-11 h-11 rounded-xl bg-amber-50 text-brandAmber flex items-center justify-center">
-                    <i data-lucide="scale" class="w-6 h-6"></i>
-                  </span>
-                  <span class="text-2xl font-extrabold text-brandAmber">#2</span>
+                <div class="flex items-center justify-between mb-5">
+                  <div class="flex items-center gap-3">
+                    <span class="w-12 h-12 rounded-2xl bg-amber-50 text-brandAmber flex items-center justify-center border border-amber-100">
+                      <i data-lucide="scale" class="w-6 h-6"></i>
+                    </span>
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+                      Justicia
+                    </span>
+                  </div>
+                  <span class="font-serif text-3xl font-extrabold text-brandAmber">#2</span>
                 </div>
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 mb-2">
-                  Justicia
-                </span>
-                <h4 class="text-lg font-bold text-navy mb-2">Equidad</h4>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Tratar a todas las personas con justicia e imparcialidad, dando a cada quien una oportunidad justa sin permitir que sesgos personales nublen las decisiones.
+                <h4 class="font-serif text-2xl font-bold text-navy mb-2.5">Equidad</h4>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Tratar a todas las personas de acuerdo con nociones de justicia e imparcialidad, dando a todos una oportunidad justa sin permitir que sentimientos personales sesguen las decisiones.
                 </p>
               </div>
             </article>
+          </div>
 
+          <!-- Fila 2 Bento: 3 tarjetas (#3, #4 y #5) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- #3 Curiosidad -->
-            <article class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all flex flex-col justify-between">
+            <article class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md border border-slate-200 transition-all flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="w-11 h-11 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center">
-                    <i data-lucide="compass" class="w-6 h-6"></i>
+                  <span class="w-11 h-11 rounded-2xl bg-teal-50 text-brandTeal flex items-center justify-center border border-teal-100">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
                   </span>
-                  <span class="text-2xl font-extrabold text-brandAmber">#3</span>
+                  <span class="font-serif text-2xl font-extrabold text-brandAmber">#3</span>
                 </div>
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 mb-2">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 mb-2">
                   Sabiduría
                 </span>
-                <h4 class="text-lg font-bold text-navy mb-2">Curiosidad</h4>
+                <h4 class="font-serif text-xl font-bold text-navy mb-2">Curiosidad</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Impulso genuino por explorar, preguntar, comprender problemáticas desde su raíz y descubrir soluciones fascinantes ante cada reto.
+                  Impulso e interés por las experiencias y el conocimiento; capacidad de explorar, cuestionar y descubrir temas fascinantes.
                 </p>
               </div>
             </article>
 
             <!-- #4 Humildad -->
-            <article class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all flex flex-col justify-between">
+            <article class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md border border-slate-200 transition-all flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
-                    <i data-lucide="feather" class="w-6 h-6"></i>
+                  <span class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-100">
+                    <i data-lucide="feather" class="w-5 h-5"></i>
                   </span>
-                  <span class="text-2xl font-extrabold text-brandAmber">#4</span>
+                  <span class="font-serif text-2xl font-extrabold text-brandAmber">#4</span>
                 </div>
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 mb-2">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-900 mb-2">
                   Templanza
                 </span>
-                <h4 class="text-lg font-bold text-navy mb-2">Humildad</h4>
+                <h4 class="font-serif text-xl font-bold text-navy mb-2">Humildad</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Dejar que las acciones y los logros hablen por sí mismos, actuando sin pretensiones ni aires de superioridad frente a los demás.
+                  Dejar que los logros y las acciones hablen por sí mismos, actuando con sencillez y sin pretensiones frente a los demás.
                 </p>
               </div>
             </article>
 
             <!-- #5 Bondad -->
-            <article class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all flex flex-col justify-between">
+            <article class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md border border-slate-200 transition-all flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                    <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                  <span class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center border border-rose-100">
+                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
                   </span>
-                  <span class="text-2xl font-extrabold text-brandAmber">#5</span>
+                  <span class="font-serif text-2xl font-extrabold text-brandAmber">#5</span>
                 </div>
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 mb-2">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-900 mb-2">
                   Humanidad
                 </span>
-                <h4 class="text-lg font-bold text-navy mb-2">Bondad</h4>
+                <h4 class="font-serif text-xl font-bold text-navy mb-2">Bondad</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Disposición generosa y amable para ayudar, cuidar y orientar a quienes lo necesitan con auténtica calidez humana.
+                  Ser amable y generoso con los demás; capacidad genuina de ayudar, cuidar y orientar con cariño a quienes lo necesitan.
                 </p>
               </div>
             </article>
           </div>
         </div>
 
-        <!-- SUBSECCIÓN B: Fortalezas de Respaldo (#6 a #10) -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- SUBSECCIÓN B: Balance por Virtudes Universales (Data Storytelling) + Respaldo #6-#10 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Gráfico de Balance de Virtudes (7 columnas) -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
             <div>
               <h3 class="text-lg sm:text-xl font-bold text-navy flex items-center gap-2">
-                <i data-lucide="layers" class="w-5 h-5 text-brandTeal"></i>
-                <span>Fortalezas de Respaldo (#6 a #10)</span>
+                <i data-lucide="bar-chart-horizontal" class="w-5 h-5 text-brandTeal"></i>
+                <span>Balance por Virtudes Universales</span>
               </h3>
-              <p class="text-sm text-slate-500">Capacidades secundarias de alto nivel que sostienen mi aprendizaje, empatía social y colaboración.</p>
+              <p class="text-sm text-slate-600 mt-1">
+                Índice de predominio relativo calculado a partir de la posición promedio de tus 24 fortalezas en cada virtud.
+              </p>
             </div>
+            <div id="virtue-balance-chart" class="space-y-4"></div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="p-4 rounded-2xl bg-pearl border border-slate-200/70 flex items-start gap-3">
-              <span class="text-sm font-extrabold text-brandTeal bg-teal-50 px-2.5 py-1 rounded-lg">#6</span>
-              <div>
-                <h4 class="font-bold text-navy text-sm">Amor por el Aprendizaje</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Virtud: Sabiduría</p>
-              </div>
+          <!-- Fortalezas de Respaldo #6 a #10 (5 columnas) -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-navy flex items-center gap-2">
+                <i data-lucide="layers" class="w-5 h-5 text-brandAmber"></i>
+                <span>Fortalezas de Respaldo (#6 a #10)</span>
+              </h3>
+              <p class="text-sm text-slate-600 mt-1">Soporte intelectual y social inmediato de mi liderazgo.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-pearl border border-slate-200/70 flex items-start gap-3">
-              <span class="text-sm font-extrabold text-brandTeal bg-teal-50 px-2.5 py-1 rounded-lg">#7</span>
-              <div>
-                <h4 class="font-bold text-navy text-sm">Inteligencia Social</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Virtud: Humanidad</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-pearl border border-slate-200/70 flex items-start gap-3">
-              <span class="text-sm font-extrabold text-brandTeal bg-teal-50 px-2.5 py-1 rounded-lg">#8</span>
-              <div>
-                <h4 class="font-bold text-navy text-sm">Perspectiva</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Virtud: Sabiduría</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-pearl border border-slate-200/70 flex items-start gap-3">
-              <span class="text-sm font-extrabold text-brandTeal bg-teal-50 px-2.5 py-1 rounded-lg">#9</span>
-              <div>
-                <h4 class="font-bold text-navy text-sm">Aprecio de la Belleza y Excelencia</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Virtud: Trascendencia</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-pearl border border-slate-200/70 flex items-start gap-3">
-              <span class="text-sm font-extrabold text-brandTeal bg-teal-50 px-2.5 py-1 rounded-lg">#10</span>
-              <div>
-                <h4 class="font-bold text-navy text-sm">Trabajo en Equipo</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Virtud: Justicia</p>
-              </div>
-            </div>
+            <ul class="space-y-3">
+              <li class="p-3.5 rounded-2xl bg-pearl border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-extrabold text-brandTeal bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">#6</span>
+                  <span class="font-bold text-navy text-sm">Amor por el Aprendizaje</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">Sabiduría</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-pearl border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-extrabold text-brandTeal bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">#7</span>
+                  <span class="font-bold text-navy text-sm">Inteligencia Social</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">Humanidad</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-pearl border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-extrabold text-brandTeal bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">#8</span>
+                  <span class="font-bold text-navy text-sm">Perspectiva</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">Sabiduría</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-pearl border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-extrabold text-brandTeal bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">#9</span>
+                  <span class="font-bold text-navy text-sm">Aprecio de la Belleza y Excelencia</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">Trascendencia</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-pearl border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-extrabold text-brandTeal bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">#10</span>
+                  <span class="font-bold text-navy text-sm">Trabajo en Equipo</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-600">Justicia</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <!-- SUBSECCIÓN C: Explorador Interactivo de las 24 Fortalezas -->
+        <!-- SUBSECCIÓN C: Explorador Interactivo de las 24 Fortalezas con definiciones completas -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
@@ -399,68 +455,65 @@
                 <i data-lucide="sliders-horizontal" class="w-5 h-5 text-brandAmber"></i>
                 <span>Explorador Completo de mis 24 Fortalezas VIA</span>
               </h3>
-              <p class="text-sm text-slate-500 mt-1">Filtra mi perfil oficial del 1 al 24 según cada una de las seis virtudes del carácter.</p>
+              <p class="text-sm text-slate-600 mt-1">Filtra tu perfil oficial del #1 al #24 por virtud; cada tarjeta incluye su significado completo sin recortes.</p>
             </div>
 
-            <!-- Botones de filtro por virtud -->
-            <div id="via-filters" class="flex flex-wrap gap-2">
-              <button type="button" data-virtue="Todas" class="via-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy text-white shadow-sm transition-all">Todas (24)</button>
-              <button type="button" data-virtue="Sabiduría" class="via-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Sabiduría</button>
-              <button type="button" data-virtue="Humanidad" class="via-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Humanidad</button>
-              <button type="button" data-virtue="Justicia" class="via-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Justicia</button>
-              <button type="button" data-virtue="Templanza" class="via-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Templanza</button>
-              <button type="button" data-virtue="Trascendencia" class="via-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Trascendencia</button>
-              <button type="button" data-virtue="Coraje" class="via-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Coraje</button>
+            <!-- Filtros por virtud -->
+            <div id="via-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar fortalezas por virtud">
+              <button type="button" data-virtue="Todas" aria-pressed="true" class="via-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-white shadow-sm transition-all">Todas (24)</button>
+              <button type="button" data-virtue="Sabiduría" aria-pressed="false" class="via-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Sabiduría</button>
+              <button type="button" data-virtue="Humanidad" aria-pressed="false" class="via-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Humanidad</button>
+              <button type="button" data-virtue="Justicia" aria-pressed="false" class="via-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Justicia</button>
+              <button type="button" data-virtue="Templanza" aria-pressed="false" class="via-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Templanza</button>
+              <button type="button" data-virtue="Trascendencia" aria-pressed="false" class="via-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Trascendencia</button>
+              <button type="button" data-virtue="Coraje" aria-pressed="false" class="via-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Coraje</button>
             </div>
           </div>
 
-          <!-- Cuadrícula dinámica renderizada por JavaScript -->
-          <div id="via-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+          <!-- Cuadrícula dinámica -->
+          <div id="via-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- SUBSECCIÓN D: Análisis Crítico y Estratégico del Perfil -->
+        <!-- SUBSECCIÓN D: Análisis Estratégico del Perfil -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Tarjeta 1: ADN Natural -->
           <div class="bg-navy text-white rounded-3xl p-7 shadow-lg flex flex-col justify-between border border-slate-800">
             <div class="space-y-4">
-              <div class="w-12 h-12 rounded-2xl bg-brandTeal/20 border border-brandTeal/40 text-brandTeal-light flex items-center justify-center">
+              <div class="w-12 h-12 rounded-2xl bg-brandTeal/25 border border-teal-400/40 text-teal-300 flex items-center justify-center">
                 <i data-lucide="fingerprint" class="w-6 h-6"></i>
               </div>
-              <h4 class="text-xl font-bold">Mi ADN Natural como Líder</h4>
+              <h4 class="font-serif text-xl font-bold">Mi ADN Natural como Líder</h4>
               <p class="text-slate-300 text-sm leading-relaxed">
-                La convergencia de <strong class="text-white">Sentido del Humor (#1)</strong>, <strong class="text-white">Equidad (#2)</strong>, <strong class="text-white">Humildad (#4)</strong>, <strong class="text-white">Bondad (#5)</strong>, <strong class="text-white">Inteligencia Social (#7)</strong> y <strong class="text-white">Perspectiva (#8)</strong> configura un liderazgo horizontal, empático y orientador (estilo <em>Líder-Coach</em>). No necesito imponer autoridad: genero confianza genuina, escucho sin prejuicios y ayudo a las personas a descubrir sus propias respuestas.
+                La convergencia de <strong class="text-white">Sentido del Humor (#1)</strong>, <strong class="text-white">Equidad (#2)</strong>, <strong class="text-white">Humildad (#4)</strong>, <strong class="text-white">Bondad (#5)</strong>, <strong class="text-white">Inteligencia Social (#7)</strong> y <strong class="text-white">Perspectiva (#8)</strong> configura un liderazgo horizontal y orientador (estilo <em>Líder-Coach</em>). No necesito imponer autoridad: genero confianza genuina y ayudo a las personas a descubrir sus propias respuestas.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-brandTeal-light font-semibold">
+            <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-teal-300 font-semibold">
               Fortaleza central: Conexión humana y sabiduría práctica
             </div>
           </div>
 
-          <!-- Tarjeta 2: Áreas de crecimiento consciente -->
           <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200 flex flex-col justify-between">
             <div class="space-y-4">
               <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-brandAmber flex items-center justify-center">
                 <i data-lucide="alert-circle" class="w-6 h-6"></i>
               </div>
-              <h4 class="text-xl font-bold text-navy">Áreas de Crecimiento Consciente</h4>
+              <h4 class="font-serif text-xl font-bold text-navy">Áreas de Crecimiento Consciente</h4>
               <p class="text-slate-600 text-sm leading-relaxed">
-                Observar con honestidad los últimos puestos de mi perfil —<strong class="text-navy">Valentía (#20)</strong>, <strong class="text-navy">Autorregulación (#22)</strong>, <strong class="text-navy">Liderazgo formal (#23)</strong> y <strong class="text-navy">Perseverancia (#24)</strong>— explica con exactitud las barreras detectadas durante la materia: el riesgo de caer en <em>“piloto automático”</em>, postergar compromisos propios y dejar proyectos inconclusos por falta de seguimiento disciplinado.
+                Observar con honestidad los últimos puestos —<strong class="text-navy">Valentía (#20)</strong>, <strong class="text-navy">Autorregulación (#22)</strong>, <strong class="text-navy">Liderazgo formal (#23)</strong> y <strong class="text-navy">Perseverancia (#24)</strong>— explica con precisión mis barreras actuales: el riesgo de caer en <em>“piloto automático”</em>, postergar compromisos y dejar proyectos inconclusos por falta de seguimiento disciplinado.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-brandAmber font-semibold">
+            <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-brandAmber font-bold">
               Reto clave: Salir de la zona cómoda y sostener hábitos
             </div>
           </div>
 
-          <!-- Tarjeta 3: Sinergia de crecimiento -->
-          <div class="bg-gradient-to-br from-brandTeal to-teal-800 text-white rounded-3xl p-7 shadow-lg flex flex-col justify-between">
+          <div class="bg-gradient-to-br from-brandTeal to-teal-900 text-white rounded-3xl p-7 shadow-lg flex flex-col justify-between">
             <div class="space-y-4">
               <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 text-white flex items-center justify-center">
                 <i data-lucide="trending-up" class="w-6 h-6"></i>
               </div>
-              <h4 class="text-xl font-bold">Sinergia Estratégica</h4>
+              <h4 class="font-serif text-xl font-bold">Sinergia Estratégica</h4>
               <p class="text-teal-50 text-sm leading-relaxed">
-                En lugar de luchar desde la frustración, apalanco mi <strong class="text-white">Curiosidad (#3)</strong>, mi <strong class="text-white">Amor por el Aprendizaje (#6)</strong> y mi lealtad en el <strong class="text-white">Trabajo en Equipo (#10)</strong> para entrenar deliberadamente la <strong class="text-white">Autorregulación (#22)</strong> y la <strong class="text-white">Perseverancia (#24)</strong>: dividiendo grandes metas en bloques diarios medibles y rindiendo cuentas oportunas.
+                Apalanco mi <strong class="text-white">Curiosidad (#3)</strong>, mi <strong class="text-white">Amor por el Aprendizaje (#6)</strong> y mi lealtad en el <strong class="text-white">Trabajo en Equipo (#10)</strong> para entrenar deliberadamente la <strong class="text-white">Autorregulación (#22)</strong> y la <strong class="text-white">Perseverancia (#24)</strong>: dividiendo grandes metas en bloques diarios medibles y cumpliendo mi palabra.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-white/20 text-xs text-amber-200 font-semibold">
@@ -473,65 +526,103 @@
     </section>
 
     <!-- ==================== 3. VISIÓN Y ESTILO DE LIDERAZGO (#liderazgo) ==================== -->
-    <section id="liderazgo" class="py-20 sm:py-24 bg-white border-y border-slate-200/80">
+    <section id="liderazgo" class="scroll-mt-24 py-20 sm:py-24 bg-white border-y border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
-        <!-- Encabezado -->
-        <div class="text-center max-w-3xl mx-auto">
-          <span class="inline-block px-3 py-1 rounded-lg bg-amber-50 text-brandAmber text-xs font-bold uppercase tracking-wider mb-3">
+        <div class="max-w-3xl">
+          <span class="inline-block px-3.5 py-1.5 rounded-lg bg-amber-50 text-brandAmber text-xs font-bold uppercase tracking-wider mb-3">
             Autoconocimiento en Acción
           </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy tracking-tight">
             Reflexiones sobre mi Visión y Estilo de Liderazgo
           </h2>
-          <p class="mt-3 text-slate-600 text-base sm:text-lg">
+          <p class="mt-3 text-slate-600 text-base sm:text-lg leading-relaxed">
             Una mirada honesta en primera persona sobre cómo acompaño a los demás, qué resultados he experimentado y cómo transformo mis barreras cotidianas.
           </p>
         </div>
 
-        <!-- Selector interactivo por pestañas + Vista clara -->
-        <div class="max-w-5xl mx-auto space-y-8">
-          <!-- Botones de pestañas -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" role="tablist">
+        <!-- Panel Maestro-Detalle Accesible con ARIA y navegación por teclado -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Lista de pestañas (Columna izquierda) -->
+          <div class="lg:col-span-4 flex flex-col gap-3" role="tablist" aria-label="Dimensiones de mi liderazgo" aria-orientation="vertical">
             <button
+              id="tab-0"
               type="button"
-              onclick="selectLeadershipTab(0)"
-              class="leadership-tab-btn flex items-center gap-2.5 p-4 rounded-2xl border-2 border-brandTeal bg-brandTeal-soft text-navy font-bold text-left transition-all shadow-sm"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-0"
+              tabindex="0"
+              class="leadership-tab-btn flex items-start gap-3.5 p-4 rounded-2xl border-2 border-brandTeal bg-brandTeal-soft text-navy font-bold text-left transition-all shadow-sm"
             >
-              <i data-lucide="users" class="w-5 h-5 text-brandTeal shrink-0"></i>
-              <span class="text-xs sm:text-sm leading-tight">1. Mi Estilo de Liderazgo</span>
+              <span class="w-10 h-10 rounded-xl bg-white text-brandTeal flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="block text-sm font-bold leading-snug">1. Mi Estilo de Liderazgo</span>
+                <span class="block text-xs font-medium text-slate-600 mt-0.5">Líder-Coach y facilitador justo</span>
+              </div>
             </button>
+
             <button
+              id="tab-1"
               type="button"
-              onclick="selectLeadershipTab(1)"
-              class="leadership-tab-btn flex items-center gap-2.5 p-4 rounded-2xl border border-slate-200 bg-pearl hover:bg-slate-100 text-slate-600 font-semibold text-left transition-all"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-1"
+              tabindex="-1"
+              class="leadership-tab-btn flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 bg-pearl hover:bg-slate-100 text-slate-700 font-semibold text-left transition-all"
             >
-              <i data-lucide="sparkles" class="w-5 h-5 text-brandAmber shrink-0"></i>
-              <span class="text-xs sm:text-sm leading-tight">2. Resultados Vividos</span>
+              <span class="w-10 h-10 rounded-xl bg-white text-brandAmber flex items-center justify-center shrink-0 border border-slate-200">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="block text-sm font-bold leading-snug">2. Resultados Vividos</span>
+                <span class="block text-xs font-medium text-slate-600 mt-0.5">Confianza y motivación compartida</span>
+              </div>
             </button>
+
             <button
+              id="tab-2"
               type="button"
-              onclick="selectLeadershipTab(2)"
-              class="leadership-tab-btn flex items-center gap-2.5 p-4 rounded-2xl border border-slate-200 bg-pearl hover:bg-slate-100 text-slate-600 font-semibold text-left transition-all"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-2"
+              tabindex="-1"
+              class="leadership-tab-btn flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 bg-pearl hover:bg-slate-100 text-slate-700 font-semibold text-left transition-all"
             >
-              <i data-lucide="unlock" class="w-5 h-5 text-rose-600 shrink-0"></i>
-              <span class="text-xs sm:text-sm leading-tight">3. Barreras que Transformo</span>
+              <span class="w-10 h-10 rounded-xl bg-white text-rose-700 flex items-center justify-center shrink-0 border border-slate-200">
+                <i data-lucide="unlock" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="block text-sm font-bold leading-snug">3. Barreras que Transformo</span>
+                <span class="block text-xs font-medium text-slate-600 mt-0.5">Romper el piloto automático</span>
+              </div>
             </button>
+
             <button
+              id="tab-3"
               type="button"
-              onclick="selectLeadershipTab(3)"
-              class="leadership-tab-btn flex items-center gap-2.5 p-4 rounded-2xl border border-slate-200 bg-pearl hover:bg-slate-100 text-slate-600 font-semibold text-left transition-all"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-3"
+              tabindex="-1"
+              class="leadership-tab-btn flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 bg-pearl hover:bg-slate-100 text-slate-700 font-semibold text-left transition-all"
             >
-              <i data-lucide="calendar-check-2" class="w-5 h-5 text-navy shrink-0"></i>
-              <span class="text-xs sm:text-sm leading-tight">4. Estrategia Diaria</span>
+              <span class="w-10 h-10 rounded-xl bg-white text-navy flex items-center justify-center shrink-0 border border-slate-200">
+                <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="block text-sm font-bold leading-snug">4. Estrategia Diaria</span>
+                <span class="block text-xs font-medium text-slate-600 mt-0.5">Disciplina y ejecución paso a paso</span>
+              </div>
             </button>
           </div>
 
-          <!-- Paneles de contenido de pestañas -->
-          <div class="bg-pearl rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-sm">
+          <!-- Panel de detalle (Columna derecha) -->
+          <div class="lg:col-span-8 bg-pearl rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-sm min-h-[22rem]">
             <!-- Panel 0 -->
-            <div class="leadership-panel space-y-5">
-              <div class="inline-flex items-center gap-2 text-brandTeal font-bold text-sm uppercase tracking-wider">
+            <div id="panel-0" role="tabpanel" aria-labelledby="tab-0" class="leadership-panel space-y-5">
+              <div class="inline-flex items-center gap-2 text-brandTeal font-bold text-xs uppercase tracking-wider">
                 <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
                 <span>Líder-Coach y Facilitador Justo</span>
               </div>
@@ -542,24 +633,24 @@
                 No ejerzo el liderazgo desde la imposición ni apoyándome en un cargo formal, sino desde la <strong>orientación reflexiva, la escucha activa y la perspectiva</strong>. Cuando alguien enfrenta un obstáculo en la escuela, el trabajo o la familia, evito imponer respuestas mecánicas; prefiero conversar con cercanía y formular preguntas claras que le permitan darse cuenta por sí mismo de la mejor solución.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
                   <p class="font-bold text-navy text-sm">Trato Horizontal</p>
-                  <p class="text-xs text-slate-500 mt-1">Equidad e imparcialidad para escuchar todas las voces por igual.</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Equidad e imparcialidad para escuchar todas las voces por igual.</p>
                 </div>
-                <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
                   <p class="font-bold text-navy text-sm">Calidez y Humor</p>
-                  <p class="text-xs text-slate-500 mt-1">Desactivar la tensión para abrir el diálogo honesto y seguro.</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Desactivar la tensión para abrir un diálogo honesto y seguro.</p>
                 </div>
-                <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
                   <p class="font-bold text-navy text-sm">Autonomía Guiada</p>
-                  <p class="text-xs text-slate-500 mt-1">Acompañar sin invadir el espacio de decisión del otro.</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Acompañar sin invadir el espacio de decisión del otro.</p>
                 </div>
               </div>
             </div>
 
             <!-- Panel 1 -->
-            <div class="leadership-panel hidden space-y-5">
-              <div class="inline-flex items-center gap-2 text-brandAmber font-bold text-sm uppercase tracking-wider">
+            <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="leadership-panel hidden space-y-5">
+              <div class="inline-flex items-center gap-2 text-brandAmber font-bold text-xs uppercase tracking-wider">
                 <i data-lucide="award" class="w-4 h-4"></i>
                 <span>Impacto Real en mi Entorno</span>
               </div>
@@ -569,14 +660,14 @@
               <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
                 Al poner mis fortalezas al servicio de los demás, me he sentido mucho más motivado y he logrado contagiar ese ánimo en mis equipos. El resultado más valioso que he vivido es la <strong>confianza recurrente</strong>: compañeros, amigos y personas cercanas acuden cada vez más a mí pidiendo orientación, porque saben que encontrarán un espacio libre de juicios, empático y enfocado en resolver problemas desde la palabra.
               </p>
-              <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-amber-950 text-sm font-medium">
+              <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-sm font-medium leading-relaxed">
                 “Cuando ayudas a otros a ver con claridad sus propios recursos, fortaleces al equipo y al mismo tiempo despiertas tu propio sentido de liderazgo.”
               </div>
             </div>
 
             <!-- Panel 2 -->
-            <div class="leadership-panel hidden space-y-5">
-              <div class="inline-flex items-center gap-2 text-rose-600 font-bold text-sm uppercase tracking-wider">
+            <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="leadership-panel hidden space-y-5">
+              <div class="inline-flex items-center gap-2 text-rose-700 font-bold text-xs uppercase tracking-wider">
                 <i data-lucide="shield-alert" class="w-4 h-4"></i>
                 <span>Autocrítica y Conciencia</span>
               </div>
@@ -588,19 +679,19 @@
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <div class="bg-white p-4 rounded-2xl border border-slate-200">
-                  <span class="text-xs font-bold uppercase text-rose-600">Antes (Zona de estancamiento)</span>
-                  <p class="text-sm text-slate-600 mt-1">Temor al rechazo, ciclos abiertos y postergación de tareas clave.</p>
+                  <span class="text-xs font-bold uppercase text-rose-700">Antes (Zona de estancamiento)</span>
+                  <p class="text-sm text-slate-600 mt-1 leading-relaxed">Temor al rechazo, ciclos abiertos y postergación de tareas clave.</p>
                 </div>
-                <div class="bg-white p-4 rounded-2xl border border-brandTeal/40">
+                <div class="bg-white p-4 rounded-2xl border border-brandTeal/50">
                   <span class="text-xs font-bold uppercase text-brandTeal">Hoy (Zona de crecimiento)</span>
-                  <p class="text-sm text-slate-600 mt-1">Conciencia plena de que cada acción u omisión tiene consecuencias reales.</p>
+                  <p class="text-sm text-slate-600 mt-1 leading-relaxed">Conciencia plena de que cada acción u omisión tiene consecuencias reales.</p>
                 </div>
               </div>
             </div>
 
             <!-- Panel 3 -->
-            <div class="leadership-panel hidden space-y-5">
-              <div class="inline-flex items-center gap-2 text-navy font-bold text-sm uppercase tracking-wider">
+            <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="leadership-panel hidden space-y-5">
+              <div class="inline-flex items-center gap-2 text-navy font-bold text-xs uppercase tracking-wider">
                 <i data-lucide="check-square" class="w-4 h-4 text-brandTeal"></i>
                 <span>Plan de Acción Concreto</span>
               </div>
@@ -636,41 +727,41 @@
     </section>
 
     <!-- ==================== 4. MISIÓN Y PROPÓSITO DE VIDA (#proposito) ==================== -->
-    <section id="proposito" class="py-20 sm:py-24 bg-pearl">
+    <section id="proposito" class="scroll-mt-24 py-20 sm:py-24 bg-pearl">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
 
-        <!-- Declaración Central Destacada -->
+        <!-- Manifiesto editorial de Propósito (sin cursiva pesada continua) -->
         <div class="relative rounded-3xl bg-gradient-to-br from-navy via-slate-900 to-slate-800 text-white p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden border border-slate-700">
-          <div class="absolute top-0 right-0 w-80 h-80 bg-brandAmber/15 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute bottom-0 left-0 w-80 h-80 bg-brandTeal/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute top-0 right-0 w-80 h-80 bg-brandAmber-light/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-80 h-80 bg-brandTeal/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-          <div class="relative max-w-4xl mx-auto text-center space-y-6">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandAmber/20 border border-brandAmber/40 text-brandAmber-light text-xs font-bold uppercase tracking-widest">
+          <div class="relative max-w-4xl mx-auto space-y-7">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandAmber-light/20 border border-brandAmber-light/40 text-amber-200 text-xs font-bold uppercase tracking-widest">
               <i data-lucide="flame" class="w-4 h-4"></i>
               <span>Declaración de Misión y Propósito de Vida</span>
             </div>
 
-            <blockquote id="purpose-statement" class="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-white leading-relaxed">
-              “Mi propósito de vida es desarrollarme continuamente con sabiduría, disciplina e integridad para servir como un puente de orientación, justicia y ánimo para quienes me rodean; resolviendo problemas mediante la palabra honesta, superando mis propios límites cada día y construyendo un mejoramiento real de vida sin perder jamás la humildad ni el equilibrio con mis seres queridos.”
+            <blockquote id="purpose-statement" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-white leading-[1.35] tracking-tight">
+              “Mi propósito de vida es desarrollarme continuamente con <span class="text-teal-300 font-bold">sabiduría, disciplina e integridad</span> para servir como un puente de orientación, justicia y ánimo para quienes me rodean; resolviendo problemas mediante la palabra honesta, superando mis propios límites cada día y construyendo un mejoramiento real de vida sin perder jamás la humildad ni el equilibrio con mis seres queridos.”
             </blockquote>
 
-            <div class="pt-3 flex flex-wrap items-center justify-center gap-4">
-              <span class="text-sm font-semibold text-brandTeal-light tracking-wide">— Luis Osuna</span>
+            <div class="pt-4 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-4">
+              <span class="text-sm font-semibold text-teal-300 tracking-wide">— Luis Osuna • Manifiesto Personal</span>
               <button
                 type="button"
                 onclick="copyPurposeText()"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 border border-white/15 transition-all"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white border border-white/20 transition-all"
               >
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <i data-lucide="copy" class="w-4 h-4 text-amber-300"></i>
                 <span>Copiar declaración</span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Justificación Estructurada en 4 Pilares -->
+        <!-- Justificación en 4 Pilares -->
         <div class="space-y-6">
-          <div class="text-center max-w-2xl mx-auto">
+          <div class="max-w-2xl">
             <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy">
               Justificación de mi Propósito en 4 Pilares
             </h3>
@@ -680,48 +771,44 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Pilar 1 -->
             <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm flex gap-5">
-              <div class="w-12 h-12 rounded-2xl bg-teal-50 text-brandTeal flex items-center justify-center shrink-0 font-extrabold text-lg">
+              <div class="w-12 h-12 rounded-2xl bg-teal-50 text-brandTeal border border-teal-100 flex items-center justify-center shrink-0 font-serif font-extrabold text-lg">
                 01
               </div>
               <div class="space-y-2">
                 <h4 class="text-lg font-bold text-navy">Fundamento en mis fortalezas internas</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Mi propósito nace directamente de mi vocación natural por comprender el entorno (<strong>Curiosidad</strong>, <strong>Amor por el Aprendizaje</strong> y <strong>Perspectiva</strong>) y de mi facilidad para conectar humanamente a través de la <strong>Bondad</strong> y el <strong>Sentido del Humor</strong>. Servir como puente de orientación honra mis mejores talentos.
+                  Mi propósito nace de mi vocación natural por comprender el entorno (<strong>Curiosidad</strong>, <strong>Amor por el Aprendizaje</strong> y <strong>Perspectiva</strong>) y de mi facilidad para conectar humanamente a través de la <strong>Bondad</strong> y el <strong>Sentido del Humor</strong>.
                 </p>
               </div>
             </div>
 
-            <!-- Pilar 2 -->
             <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm flex gap-5">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brandAmber flex items-center justify-center shrink-0 font-extrabold text-lg">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brandAmber border border-amber-100 flex items-center justify-center shrink-0 font-serif font-extrabold text-lg">
                 02
               </div>
               <div class="space-y-2">
                 <h4 class="text-lg font-bold text-navy">Ética de la igualdad y el respeto</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Sustentado en mis fortalezas de <strong>Equidad (#2)</strong> y <strong>Humildad (#4)</strong>, parto de la convicción innegociable de que ninguna persona vale más ni menos que otra. Liderar conlleva dignificar a cada colaborador sin soberbia y sin permitir atropellos.
+                  Sustentado en mis fortalezas de <strong>Equidad (#2)</strong> y <strong>Humildad (#4)</strong>, parto de la convicción innegociable de que ninguna persona vale más ni menos que otra: liderar es dignificar sin soberbia y sin permitir atropellos.
                 </p>
               </div>
             </div>
 
-            <!-- Pilar 3 -->
             <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm flex gap-5">
-              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-navy flex items-center justify-center shrink-0 font-extrabold text-lg">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-navy border border-slate-200 flex items-center justify-center shrink-0 font-serif font-extrabold text-lg">
                 03
               </div>
               <div class="space-y-2">
                 <h4 class="text-lg font-bold text-navy">Compromiso con el carácter y la palabra</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Asumo que el liderazgo verdadero se sostiene en la congruencia entre lo que se dice y lo que se ejecuta. Incorporar explícitamente la <strong>disciplina</strong> y la <strong>superación diaria</strong> responde a mi decisión de fortalecer mi autorregulación y perseverancia.
+                  Asumo que el liderazgo verdadero se sostiene en la congruencia entre lo que se dice y lo que se ejecuta. Incorporar la <strong>disciplina</strong> y la <strong>superación diaria</strong> responde a mi decisión de fortalecer mi autorregulación y perseverancia.
                 </p>
               </div>
             </div>
 
-            <!-- Pilar 4 -->
             <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm flex gap-5">
-              <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 font-extrabold text-lg">
+              <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-700 border border-purple-100 flex items-center justify-center shrink-0 font-serif font-extrabold text-lg">
                 04
               </div>
               <div class="space-y-2">
@@ -737,48 +824,47 @@
       </div>
     </section>
 
-    <!-- ==================== 5. GALERÍA VISUAL DE VALORES Y FRASES (#galeria) ==================== -->
-    <section id="galeria" class="py-20 sm:py-24 bg-white">
+    <!-- ==================== 5. GALERÍA VISUAL DE VALORES (BENTO ASIMÉTRICO 4 COL) (#galeria) ==================== -->
+    <section id="galeria" class="scroll-mt-24 py-20 sm:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
-        <!-- Encabezado -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="max-w-2xl">
-            <span class="inline-block px-3 py-1 rounded-lg bg-brandTeal/10 text-brandTeal text-xs font-bold uppercase tracking-wider mb-3">
+            <span class="inline-block px-3.5 py-1.5 rounded-lg bg-brandTeal/10 text-brandTeal text-xs font-bold uppercase tracking-wider mb-3">
               Brújula Ética y Motivacional
             </span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy tracking-tight">
               Galería Visual de Valores, Frases y Referencias
             </h2>
           </div>
-          <p class="text-sm text-slate-500 max-w-md">
+          <p class="text-sm text-slate-600 max-w-md">
             Seis principios trabajados a lo largo de mi recorrido en <em>El líder desde el interior</em> que sintetizan mi filosofía de vida.
           </p>
         </div>
 
-        <!-- Cuadrícula de 6 tarjetas artísticas -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Bento Asimétrico de 4 columnas (Fila 1: 2+1+1 | Fila 2: 1+1+2 = sin huecos) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-          <!-- Tarjeta 1 -->
-          <article class="group relative h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy">
+          <!-- Tarjeta 1 (Ancha: 2 cols en desktop) -->
+          <article class="lg:col-span-2 group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 bg-navy">
             <img
-              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x700/0f172a/f59e0b?text=Supera+tus+limites';"
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/1000x700/0f172a/f59e0b?text=Supera+tus+limites';"
               alt="Cumbre de montaña iluminada al amanecer"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/65 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-transparent"></div>
             <div class="absolute inset-0 p-7 flex flex-col justify-between text-white">
               <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-brandAmber/90 text-white text-xs font-bold tracking-wide">
+                <span class="px-3 py-1 rounded-full bg-brandAmber text-white text-xs font-bold tracking-wide">
                   Perseverancia y Crecimiento
                 </span>
                 <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center">
                   <i data-lucide="mountain" class="w-4 h-4 text-amber-300"></i>
                 </span>
               </div>
-              <div class="space-y-2.5">
-                <h3 class="font-serif text-2xl font-bold leading-snug">
+              <div class="space-y-2 max-w-lg">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">
                   “Supera tus límites”
                 </h3>
                 <p class="text-sm text-slate-200 leading-relaxed">
@@ -788,129 +874,129 @@
             </div>
           </article>
 
-          <!-- Tarjeta 2 -->
-          <article class="group relative h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy">
+          <!-- Tarjeta 2 (1 col) -->
+          <article class="group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 bg-navy">
             <img
-              src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x700/0f172a/14b8a6?text=La+palabra+lo+es+todo';"
+              src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x700/0f172a/14b8a6?text=La+palabra+lo+es+todo';"
               alt="Puente arquitectónico firme iluminado"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/65 to-transparent"></div>
-            <div class="absolute inset-0 p-7 flex flex-col justify-between text-white">
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-transparent"></div>
+            <div class="absolute inset-0 p-6 flex flex-col justify-between text-white">
               <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-brandTeal text-white text-xs font-bold tracking-wide">
-                  Integridad y Confianza
+                <span class="px-3 py-1 rounded-full bg-brandTeal text-white text-xs font-bold">
+                  Integridad
                 </span>
                 <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center">
                   <i data-lucide="shield-check" class="w-4 h-4 text-teal-300"></i>
                 </span>
               </div>
-              <div class="space-y-2.5">
-                <h3 class="font-serif text-2xl font-bold leading-snug">
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-bold leading-snug">
                   “La palabra lo es todo”
                 </h3>
                 <p class="text-sm text-slate-200 leading-relaxed">
-                  Honrar cada promesa y dar seguimiento oportuno es la viga maestra que sostiene el puente de confianza en cualquier relación o equipo.
+                  Honrar cada promesa y dar seguimiento es la viga maestra del puente de confianza.
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- Tarjeta 3 -->
-          <article class="group relative h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy">
+          <!-- Tarjeta 3 (1 col) -->
+          <article class="group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 bg-navy">
             <img
-              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x700/0f172a/f8fafc?text=Equidad+y+Humildad';"
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x700/0f172a/f8fafc?text=Equidad+y+Humildad';"
               alt="Equipo colaborando en igualdad y respeto"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-transparent"></div>
-            <div class="absolute inset-0 p-7 flex flex-col justify-between text-white">
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-transparent"></div>
+            <div class="absolute inset-0 p-6 flex flex-col justify-between text-white">
               <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-brandAmber/90 text-white text-xs font-bold tracking-wide">
-                  Equidad y Humildad
+                <span class="px-3 py-1 rounded-full bg-brandAmber text-white text-xs font-bold">
+                  Equidad
                 </span>
                 <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center">
                   <i data-lucide="scale" class="w-4 h-4 text-amber-300"></i>
                 </span>
               </div>
-              <div class="space-y-2.5">
-                <h3 class="font-serif text-2xl font-bold leading-snug">
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-bold leading-snug">
                   “Tú no eres más, pero tampoco eres menos”
                 </h3>
                 <p class="text-sm text-slate-200 leading-relaxed">
-                  Tratar a cada ser humano con justicia, dignidad horizontal y respeto genuino: sin soberbia ante nadie y sin permitir abusos.
+                  Trato horizontal, justicia y dignidad genuina sin soberbia ni atropellos.
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- Tarjeta 4 -->
-          <article class="group relative h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy">
+          <!-- Tarjeta 4 (1 col) -->
+          <article class="group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 bg-navy">
             <img
-              src="https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=900&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x700/0f172a/f59e0b?text=Responsabilidad';"
+              src="https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=800&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x700/0f172a/f59e0b?text=Responsabilidad';"
               alt="Reloj de arena y brújula simbolizando decisiones y tiempo"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-transparent"></div>
-            <div class="absolute inset-0 p-7 flex flex-col justify-between text-white">
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-transparent"></div>
+            <div class="absolute inset-0 p-6 flex flex-col justify-between text-white">
               <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-brandTeal text-white text-xs font-bold tracking-wide">
-                  Responsabilidad y Prudencia
+                <span class="px-3 py-1 rounded-full bg-brandTeal text-white text-xs font-bold">
+                  Responsabilidad
                 </span>
                 <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center">
                   <i data-lucide="compass" class="w-4 h-4 text-teal-300"></i>
                 </span>
               </div>
-              <div class="space-y-2.5">
-                <h3 class="font-serif text-2xl font-bold leading-snug">
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-bold leading-snug">
                   “Cada acción tiene sus consecuencias”
                 </h3>
                 <p class="text-sm text-slate-200 leading-relaxed">
-                  Asumir con madurez el timón de nuestras decisiones, tiempos y prioridades personales, cuidando tanto el trabajo como la familia.
+                  Asumir el timón de nuestras prioridades cuidando tanto el trabajo como la familia.
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- Tarjeta 5 -->
-          <article class="group relative h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy">
+          <!-- Tarjeta 5 (1 col) -->
+          <article class="group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 bg-navy">
             <img
-              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x700/0f172a/14b8a6?text=Disciplina+Diaria';"
+              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x700/0f172a/14b8a6?text=Disciplina+Diaria';"
               alt="Sendero iluminado paso a paso entre árboles"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-transparent"></div>
-            <div class="absolute inset-0 p-7 flex flex-col justify-between text-white">
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-transparent"></div>
+            <div class="absolute inset-0 p-6 flex flex-col justify-between text-white">
               <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-brandAmber/90 text-white text-xs font-bold tracking-wide">
-                  Autorregulación y Disciplina
+                <span class="px-3 py-1 rounded-full bg-brandAmber text-white text-xs font-bold">
+                  Disciplina
                 </span>
                 <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center">
                   <i data-lucide="footprints" class="w-4 h-4 text-amber-300"></i>
                 </span>
               </div>
-              <div class="space-y-2.5">
-                <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug">
-                  “No mires solo la meta lejana; conquista lo que toca hacer hoy”
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-bold leading-snug">
+                  “Conquista lo que toca hacer hoy”
                 </h3>
                 <p class="text-sm text-slate-200 leading-relaxed">
-                  Apagar el piloto automático y edificar grandes resultados mediante el cumplimiento disciplinado de las tareas diarias.
+                  Apagar el piloto automático y edificar grandes metas con constancia diaria.
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- Tarjeta 6 -->
-          <article class="group relative h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy">
+          <!-- Tarjeta 6 (Ancha: 2 cols en desktop) -->
+          <article class="lg:col-span-2 group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 bg-navy">
             <img
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x700/0f172a/f8fafc?text=Sentido+del+Humor+y+Bondad';"
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/1000x700/0f172a/f8fafc?text=Sentido+del+Humor+y+Bondad';"
               alt="Conversación cálida y sonriente entre compañeros universitarios"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-transparent"></div>
             <div class="absolute inset-0 p-7 flex flex-col justify-between text-white">
@@ -922,8 +1008,8 @@
                   <i data-lucide="smile-plus" class="w-4 h-4 text-teal-300"></i>
                 </span>
               </div>
-              <div class="space-y-2.5">
-                <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug">
+              <div class="space-y-2 max-w-lg">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">
                   “Conectar con calidez abre las puertas que la rigidez cierra”
                 </h3>
                 <p class="text-sm text-slate-200 leading-relaxed">
@@ -945,7 +1031,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
 
-        <!-- Identidad resumen -->
         <div class="md:col-span-5 space-y-3">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-brandTeal text-white flex items-center justify-center font-serif font-bold text-lg">
@@ -953,7 +1038,7 @@
             </div>
             <div>
               <p class="text-white font-bold text-lg leading-none">Luis Osuna</p>
-              <p class="text-xs text-brandAmber-light font-medium mt-1">Asignatura: El líder desde el interior • 2026</p>
+              <p class="text-xs text-amber-300 font-medium mt-1">Asignatura: El líder desde el interior • 2026</p>
             </div>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed max-w-md">
@@ -961,7 +1046,6 @@
           </p>
         </div>
 
-        <!-- Referencia APA 7 -->
         <div class="md:col-span-5 space-y-2">
           <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Referencia Diagnóstica (APA 7.ª ed.)</p>
           <p class="text-xs text-slate-300 leading-relaxed bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
@@ -969,20 +1053,19 @@
           </p>
         </div>
 
-        <!-- Botones rápidos pie de página -->
         <div class="md:col-span-2 flex flex-col gap-3">
           <a
             href="#inicio"
             class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors"
           >
-            <i data-lucide="arrow-up" class="w-4 h-4 text-brandTeal-light"></i>
+            <i data-lucide="arrow-up" class="w-4 h-4 text-teal-300"></i>
             <span>Volver arriba</span>
           </a>
         </div>
 
       </div>
 
-      <div class="pt-6 border-t border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="pt-6 border-t border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
         <p>© 2026 Luis Osuna • Diseñado con autenticidad, carácter y propósito.</p>
         <p>“Supera tus límites • La palabra lo es todo”</p>
       </div>
@@ -991,45 +1074,44 @@
 
   <!-- ==================== LÓGICA INTERACTIVA JAVASCRIPT ==================== -->
   <script>
-    // Listado oficial de las 24 fortalezas de Luis Osuna (VIA Character Strengths Profile - 17/08/2026)
+    // Perfil completo de las 24 fortalezas VIA de Luis Osuna (17/08/2026) con definiciones oficiales
     const viaStrengthsData = [
-      { rank: 1, name: 'Sentido del Humor', virtue: 'Trascendencia' },
-      { rank: 2, name: 'Equidad', virtue: 'Justicia' },
-      { rank: 3, name: 'Curiosidad', virtue: 'Sabiduría' },
-      { rank: 4, name: 'Humildad', virtue: 'Templanza' },
-      { rank: 5, name: 'Bondad', virtue: 'Humanidad' },
-      { rank: 6, name: 'Amor por el Aprendizaje', virtue: 'Sabiduría' },
-      { rank: 7, name: 'Inteligencia Social', virtue: 'Humanidad' },
-      { rank: 8, name: 'Perspectiva', virtue: 'Sabiduría' },
-      { rank: 9, name: 'Aprecio de la Belleza y la Excelencia', virtue: 'Trascendencia' },
-      { rank: 10, name: 'Trabajo en Equipo', virtue: 'Justicia' },
-      { rank: 11, name: 'Gratitud', virtue: 'Trascendencia' },
-      { rank: 12, name: 'Juicio', virtue: 'Sabiduría' },
-      { rank: 13, name: 'Entusiasmo', virtue: 'Coraje' },
-      { rank: 14, name: 'Creatividad', virtue: 'Sabiduría' },
-      { rank: 15, name: 'Perdón', virtue: 'Templanza' },
-      { rank: 16, name: 'Prudencia', virtue: 'Templanza' },
-      { rank: 17, name: 'Honestidad', virtue: 'Coraje' },
-      { rank: 18, name: 'Espiritualidad', virtue: 'Trascendencia' },
-      { rank: 19, name: 'Esperanza', virtue: 'Trascendencia' },
-      { rank: 20, name: 'Valentía', virtue: 'Coraje' },
-      { rank: 21, name: 'Amor', virtue: 'Humanidad' },
-      { rank: 22, name: 'Autorregulación', virtue: 'Templanza' },
-      { rank: 23, name: 'Liderazgo', virtue: 'Justicia' },
-      { rank: 24, name: 'Perseverancia', virtue: 'Coraje' }
+      { rank: 1, name: 'Sentido del Humor', virtue: 'Trascendencia', desc: 'Te gusta hacer reír y sonreír a la gente; el humor te ayuda a conectar de manera cercana y mejorar situaciones difíciles.' },
+      { rank: 2, name: 'Equidad', virtue: 'Justicia', desc: 'Tratar a todas las personas con justicia e imparcialidad, dando a todos una oportunidad justa sin sesgos personales.' },
+      { rank: 3, name: 'Curiosidad', virtue: 'Sabiduría', desc: 'Impulso e interés genuino por las experiencias y el conocimiento; capacidad de explorar y descubrir temas fascinantes.' },
+      { rank: 4, name: 'Humildad', virtue: 'Templanza', desc: 'Dejar que los logros y las acciones hablen por sí mismos, actuando con sencillez y sin pretensiones.' },
+      { rank: 5, name: 'Bondad', virtue: 'Humanidad', desc: 'Ser amable y generoso con los demás; capacidad de ayudar, cuidar o hacer un favor con cariño.' },
+      { rank: 6, name: 'Amor por el Aprendizaje', virtue: 'Sabiduría', desc: 'Dominio de nuevas capacidades y conocimiento formal o informal con tendencia a la actualización sistemática.' },
+      { rank: 7, name: 'Inteligencia Social', virtue: 'Humanidad', desc: 'Ser consciente de los motivos y sentimientos propios y ajenos; comprender cómo conectar en distintas situaciones sociales.' },
+      { rank: 8, name: 'Perspectiva', virtue: 'Sabiduría', desc: 'Proporcionar sabios consejos a los demás y ver el mundo de una manera que tiene sentido para ti y tu entorno.' },
+      { rank: 9, name: 'Aprecio de la Belleza y la Excelencia', virtue: 'Trascendencia', desc: 'Notar y valorar la belleza, la excelencia o la habilidad en la naturaleza, el arte, la ciencia y lo cotidiano.' },
+      { rank: 10, name: 'Trabajo en Equipo', virtue: 'Justicia', desc: 'Participar con lealtad como parte de un grupo, cumpliendo responsabilidades para alcanzar un objetivo común.' },
+      { rank: 11, name: 'Gratitud', virtue: 'Trascendencia', desc: 'Ser consciente y agradecido por las cosas buenas que suceden, tomando el tiempo para expresar agradecimiento.' },
+      { rank: 12, name: 'Juicio', virtue: 'Sabiduría', desc: 'Pensar con profundidad considerando todos los puntos de vista y cambiar de opinión al recibir nueva evidencia.' },
+      { rank: 13, name: 'Entusiasmo', virtue: 'Coraje', desc: 'Abordar la vida con energía y vitalidad, sin hacer las cosas a medias ni con desinterés.' },
+      { rank: 14, name: 'Creatividad', virtue: 'Sabiduría', desc: 'Pensar en nuevas soluciones y formas originales de conceptualizar y realizar las cosas.' },
+      { rank: 15, name: 'Perdón', virtue: 'Templanza', desc: 'Perdonar a quienes han obrado mal, aceptar defectos ajenos y otorgar segundas oportunidades sin rencor.' },
+      { rank: 16, name: 'Prudencia', virtue: 'Templanza', desc: 'Tomar decisiones con cautela, evitando riesgos innecesarios y acciones de las que pudieras arrepentirte.' },
+      { rank: 17, name: 'Honestidad', virtue: 'Coraje', desc: 'Actuar de forma genuina y auténtica, diciendo la verdad y asumiendo responsabilidad por sentimientos y acciones.' },
+      { rank: 18, name: 'Espiritualidad', virtue: 'Trascendencia', desc: 'Tener creencias coherentes sobre el propósito y significado de la vida que guían una buena conducta.' },
+      { rank: 19, name: 'Esperanza', virtue: 'Trascendencia', desc: 'Esperar lo mejor del futuro y trabajar activamente para construirlo confiando en tus propias manos.' },
+      { rank: 20, name: 'Valentía', virtue: 'Coraje', desc: 'No reducirse ante amenazas o desafíos; defender lo correcto y actuar según tus convicciones.' },
+      { rank: 21, name: 'Amor', virtue: 'Humanidad', desc: 'Valorar relaciones íntimas y cercanas donde el compartir y el cariño son genuinamente recíprocos.' },
+      { rank: 22, name: 'Autorregulación', virtue: 'Templanza', desc: 'Regular lo que uno siente y hace, cultivando la disciplina y el control sobre impulsos y emociones.' },
+      { rank: 23, name: 'Liderazgo', virtue: 'Justicia', desc: 'Motivar a un grupo para cumplir metas preservando buenas relaciones y organizando actividades colectivas.' },
+      { rank: 24, name: 'Perseverancia', virtue: 'Coraje', desc: 'Completar los proyectos que se inician y sostener el plan de acción a pesar de los obstáculos.' }
     ];
 
-    // Colores distintivos por virtud para etiquetas limpias
     const virtueStyles = {
-      'Sabiduría': 'bg-teal-100 text-teal-800 border-teal-200',
-      'Humanidad': 'bg-rose-100 text-rose-800 border-rose-200',
-      'Justicia': 'bg-amber-100 text-amber-800 border-amber-200',
-      'Templanza': 'bg-sky-100 text-sky-800 border-sky-200',
-      'Trascendencia': 'bg-purple-100 text-purple-800 border-purple-200',
-      'Coraje': 'bg-orange-100 text-orange-800 border-orange-200'
+      'Sabiduría': { badge: 'bg-teal-100 text-teal-900 border-teal-200', bar: 'bg-brandTeal' },
+      'Humanidad': { badge: 'bg-rose-100 text-rose-900 border-rose-200', bar: 'bg-rose-600' },
+      'Justicia': { badge: 'bg-amber-100 text-amber-900 border-amber-200', bar: 'bg-brandAmber' },
+      'Templanza': { badge: 'bg-sky-100 text-sky-900 border-sky-200', bar: 'bg-sky-600' },
+      'Trascendencia': { badge: 'bg-purple-100 text-purple-900 border-purple-200', bar: 'bg-purple-600' },
+      'Coraje': { badge: 'bg-orange-100 text-orange-900 border-orange-200', bar: 'bg-orange-600' }
     };
 
-    // Función para mostrar notificaciones elegantes sin alert()
+    // Toast accesible
     let toastTimeout = null;
     function showToast(message) {
       const toast = document.getElementById('toast-notification');
@@ -1044,10 +1126,44 @@
       toastTimeout = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-4');
-      }, 3400);
+      }, 3200);
     }
 
-    // Renderizado del Explorador de las 24 fortalezas
+    // Gráfico de Balance por Virtudes
+    function renderVirtueBalance() {
+      const container = document.getElementById('virtue-balance-chart');
+      if (!container) return;
+
+      const groups = {};
+      viaStrengthsData.forEach(item => {
+        if (!groups[item.virtue]) groups[item.virtue] = [];
+        groups[item.virtue].push(item.rank);
+      });
+
+      const scores = Object.keys(groups).map(virtue => {
+        const ranks = groups[virtue];
+        const avgRank = ranks.reduce((a, b) => a + b, 0) / ranks.length;
+        const pct = Math.round(((25 - avgRank) / 24) * 100);
+        return { virtue, count: ranks.length, avgRank: avgRank.toFixed(1), pct };
+      }).sort((a, b) => b.pct - a.pct);
+
+      container.innerHTML = scores.map(row => {
+        const style = virtueStyles[row.virtue];
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-navy">${row.virtue} <span class="font-normal text-slate-500">(${row.count} fortalezas)</span></span>
+              <span class="font-bold text-slate-700">${row.pct}% <span class="text-xs font-normal text-slate-500">• prom. #${row.avgRank}</span></span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${style.bar}" style="width: ${row.pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Renderizado del Explorador de 24 Fortalezas (sin truncar títulos ni descripciones)
     function renderViaStrengths(selectedVirtue = 'Todas') {
       const grid = document.getElementById('via-grid');
       if (!grid) return;
@@ -1057,196 +1173,192 @@
         : viaStrengthsData.filter(item => item.virtue === selectedVirtue);
 
       grid.innerHTML = filtered.map(item => {
-        const badgeStyle = virtueStyles[item.virtue] || 'bg-slate-100 text-slate-700';
+        const style = virtueStyles[item.virtue];
         const isTop5 = item.rank <= 5;
         const isGrowthArea = item.rank >= 20;
 
-        let rankBadge = 'bg-slate-100 text-slate-700';
-        let cardBorder = 'border-slate-200/90 bg-pearl/70';
+        let rankBadge = 'bg-slate-200 text-navy';
+        let cardBorder = 'border-slate-200 bg-pearl/70';
+        let statusTag = '';
 
         if (isTop5) {
           rankBadge = 'bg-brandAmber text-white';
-          cardBorder = 'border-amber-300/80 bg-amber-50/30';
+          cardBorder = 'border-amber-300 bg-amber-50/40';
+          statusTag = '<span class="text-xs font-bold text-brandAmber">Insignia</span>';
         } else if (isGrowthArea) {
           rankBadge = 'bg-navy text-white';
           cardBorder = 'border-slate-300 bg-slate-50';
+          statusTag = '<span class="text-xs font-semibold text-slate-600">En entreno</span>';
         }
 
         return `
-          <div class="p-4 rounded-2xl border ${cardBorder} flex items-center justify-between gap-3 hover:shadow-sm transition-all">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-9 h-9 rounded-xl ${rankBadge} font-extrabold text-xs flex items-center justify-center shrink-0">
-                #${item.rank}
-              </span>
-              <div class="min-w-0">
-                <p class="font-bold text-navy text-sm truncate" title="${item.name}">${item.name}</p>
-                <span class="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${badgeStyle}">
-                  ${item.virtue}
-                </span>
+          <article class="p-5 rounded-2xl border ${cardBorder} flex flex-col justify-between gap-3 hover:shadow-sm transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-xl ${rankBadge} font-extrabold text-xs flex items-center justify-center shrink-0">
+                    #${item.rank}
+                  </span>
+                  <h4 class="font-bold text-navy text-sm leading-snug">${item.name}</h4>
+                </div>
+                ${statusTag}
               </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
             </div>
-            ${isTop5 ? '<span class="text-[10px] font-bold text-brandAmber shrink-0">Insignia</span>' : ''}
-            ${isGrowthArea ? '<span class="text-[10px] font-semibold text-slate-500 shrink-0">En entreno</span>' : ''}
-          </div>
+            <div class="pt-1">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-md border ${style.badge}">
+                ${item.virtue}
+              </span>
+            </div>
+          </article>
         `;
       }).join('');
     }
 
-    // Cambio de pestañas en la sección de Liderazgo (#liderazgo)
-    function selectLeadershipTab(index) {
-      const buttons = document.querySelectorAll('.leadership-tab-btn');
-      const panels = document.querySelectorAll('.leadership-panel');
+    // Pestañas accesibles de Liderazgo (clic + flechas de teclado)
+    function selectLeadershipTab(index, moveFocus = false) {
+      const buttons = Array.from(document.querySelectorAll('.leadership-tab-btn'));
+      const panels = Array.from(document.querySelectorAll('.leadership-panel'));
 
       buttons.forEach((btn, idx) => {
-        if (idx === index) {
-          btn.classList.remove('border', 'border-slate-200', 'bg-pearl', 'text-slate-600', 'font-semibold');
+        const isSelected = idx === index;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+
+        if (isSelected) {
+          btn.classList.remove('border', 'border-slate-200', 'bg-pearl', 'hover:bg-slate-100', 'text-slate-700', 'font-semibold');
           btn.classList.add('border-2', 'border-brandTeal', 'bg-brandTeal-soft', 'text-navy', 'font-bold', 'shadow-sm');
+          if (moveFocus) btn.focus();
         } else {
-          btn.classList.add('border', 'border-slate-200', 'bg-pearl', 'text-slate-600', 'font-semibold');
+          btn.classList.add('border', 'border-slate-200', 'bg-pearl', 'hover:bg-slate-100', 'text-slate-700', 'font-semibold');
           btn.classList.remove('border-2', 'border-brandTeal', 'bg-brandTeal-soft', 'text-navy', 'font-bold', 'shadow-sm');
         }
       });
 
       panels.forEach((panel, idx) => {
-        if (idx === index) {
-          panel.classList.remove('hidden');
-        } else {
-          panel.classList.add('hidden');
-        }
+        panel.classList.toggle('hidden', idx !== index);
       });
     }
 
-    // Copiar propósito al portapapeles usando document.execCommand('copy') compatible con iFrames
+    // Copiar declaración de propósito
     function copyPurposeText() {
       const statementEl = document.getElementById('purpose-statement');
       if (!statementEl) return;
-
       const textToCopy = statementEl.innerText.trim();
-      const tempTextArea = document.createElement('textarea');
-      tempTextArea.value = textToCopy;
-      tempTextArea.style.position = 'fixed';
-      tempTextArea.style.left = '-9999px';
-      document.body.appendChild(tempTextArea);
-      tempTextArea.select();
 
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy)
+          .then(() => showToast('Propósito de vida copiado al portapapeles.'))
+          .catch(() => fallbackCopy(textToCopy));
+      } else {
+        fallbackCopy(textToCopy);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
       try {
         document.execCommand('copy');
         showToast('Propósito de vida copiado al portapapeles.');
-      } catch (err) {
+      } catch {
         showToast('No se pudo copiar automáticamente.');
       } finally {
-        document.body.removeChild(tempTextArea);
+        document.body.removeChild(temp);
       }
     }
 
-    // Restaurar avatar predeterminado
-    let currentPhotoObjectUrl = null;
-    function resetProfilePhoto() {
-      const previewImg = document.getElementById('profile-preview');
-      const defaultAvatar = document.getElementById('default-avatar');
-      const resetBtn = document.getElementById('reset-photo-btn');
-      const fileInput = document.getElementById('photo-upload');
-
-      if (currentPhotoObjectUrl) {
-        URL.revokeObjectURL(currentPhotoObjectUrl);
-        currentPhotoObjectUrl = null;
-      }
-      if (previewImg) {
-        previewImg.src = '';
-        previewImg.classList.add('hidden');
-      }
-      if (defaultAvatar) defaultAvatar.classList.remove('hidden');
-      if (resetBtn) {
-        resetBtn.classList.add('hidden');
-        resetBtn.classList.remove('inline-flex');
-      }
-      if (fileInput) fileInput.value = '';
-      showToast('Avatar ilustrado restaurado.');
-    }
-
-    // Descargar el archivo HTML completo usando Blob
-    function downloadSelfHTML() {
-      try {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'portafolio-liderazgo-luis-osuna.html';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast('Descargando portafolio-liderazgo-luis-osuna.html');
-      } catch (error) {
-        showToast('Ocurrió un inconveniente al generar la descarga.');
-      }
-    }
-
-    // Inicialización general al cargar el DOM
+    // Inicialización al cargar el DOM
     document.addEventListener('DOMContentLoaded', () => {
-      // Inicializar íconos Lucide
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      if (window.lucide) window.lucide.createIcons();
 
-      // Renderizar las 24 fortalezas inicialmente
+      renderVirtueBalance();
       renderViaStrengths('Todas');
 
-      // Eventos de filtrado por virtud
+      // Filtros VIA
       const filterButtons = document.querySelectorAll('.via-filter-btn');
       filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const virtue = btn.getAttribute('data-virtue');
           filterButtons.forEach(b => {
+            b.setAttribute('aria-pressed', 'false');
             b.classList.remove('bg-navy', 'text-white', 'font-bold', 'shadow-sm');
             b.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
           });
+          btn.setAttribute('aria-pressed', 'true');
           btn.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
           btn.classList.add('bg-navy', 'text-white', 'font-bold', 'shadow-sm');
           renderViaStrengths(virtue);
         });
       });
 
-      // Carga y previsualización instantánea de foto personal
-      const photoInput = document.getElementById('photo-upload');
-      if (photoInput) {
-        photoInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-
-          const reader = new FileReader();
-          reader.onload = function(evt) {
-            const previewImg = document.getElementById('profile-preview');
-            const defaultAvatar = document.getElementById('default-avatar');
-            const resetBtn = document.getElementById('reset-photo-btn');
-
-            if (previewImg && evt.target && evt.target.result) {
-              previewImg.src = evt.target.result;
-              previewImg.classList.remove('hidden');
-            }
-            if (defaultAvatar) defaultAvatar.classList.add('hidden');
-            if (resetBtn) {
-              resetBtn.classList.remove('hidden');
-              resetBtn.classList.add('inline-flex');
-            }
-            showToast('¡Fotografía actualizada! Si descargas el .HTML ahora, se conservará incluida.');
-          };
-          reader.readAsDataURL(file);
+      // Eventos y teclado ARIA en pestañas de liderazgo
+      const tabButtons = Array.from(document.querySelectorAll('.leadership-tab-btn'));
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectLeadershipTab(idx, false));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            selectLeadershipTab((idx + 1) % tabButtons.length, true);
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            selectLeadershipTab((idx - 1 + tabButtons.length) % tabButtons.length, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            selectLeadershipTab(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            selectLeadershipTab(tabButtons.length - 1, true);
+          }
         });
-      }
+      });
 
       // Menú móvil
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       if (mobileBtn && mobileMenu) {
         mobileBtn.addEventListener('click', () => {
-          mobileMenu.classList.toggle('hidden');
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
         });
         document.querySelectorAll('.mobile-link').forEach(link => {
-          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
         });
       }
+
+      // Barra de progreso de lectura + Scrollspy
+      const progressBar = document.getElementById('reading-progress');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('main section[id]');
+
+      function onScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressBar) progressBar.style.width = progress + '%';
+
+        let currentId = 'inicio';
+        sections.forEach(sec => {
+          if (scrollTop >= sec.offsetTop - 160) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          const isActive = link.getAttribute('data-section') === currentId;
+          link.classList.toggle('active', isActive);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     });
   </script>
 </body>
